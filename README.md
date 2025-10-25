@@ -26,7 +26,7 @@ Built using **HTML**, **CSS**, and **JavaScript** — perfect for showcasing pro
 ---
 
 ## 🚀 Live Demo
-👉 [View Website](https://yourusername.github.io/software-solutions-portfolio)
+👉 [View Website](https://shruthitamaraana.github.io/software-solutions-portfolio)
 
 ---
 
