@@ -1,0 +1,1783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gemini Software Solutions - Portfolio</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        /* --- Global Styles & Variables (LIGHT MODE) --- */
+        :root {
+            --bg-color: #f9f9f9;
+            --bg-secondary: #ffffff;
+            --accent-color: #00bfff;
+            --accent-hover: #00aaff;
+            --text-primary: #1a1a1a;
+            --text-secondary: #555555;
+            --border-color: #e0e0e0;
+            --shadow-color: rgba(0, 0, 0, 0.08);
+            --modal-bg: rgba(0, 0, 0, 0.7);
+            --font-family: 'Poppins', sans-serif;
+        }
+
+        /* --- Dark Mode Variables --- */
+        body.dark-mode {
+            --bg-color: #0a0a0f;
+            --bg-secondary: #12121c;
+            --text-primary: #f0f0f0;
+            --text-secondary: #a0a0b0;
+            --border-color: #2a2a3a;
+            --shadow-color: rgba(0, 0, 0, 0.2);
+            --modal-bg: rgba(0, 0, 0, 0.8);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            line-height: 1.6;
+            transition: background-color 0.3s, color 0.3s;
+            cursor: none;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--accent-color);
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* --- Section Styling --- */
+        section {
+            padding: 6rem 0;
+        }
+
+        h1, h2, h3 {
+            font-weight: 600;
+            line-height: 1.2;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            margin-bottom: 3rem;
+        }
+
+        /* --- Utility Classes --- */
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 1.8rem;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background-color: var(--accent-color);
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-hover);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 191, 255, 0.3);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--text-primary);
+            border: 2px solid var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--bg-secondary);
+            border-color: var(--accent-color);
+            color: var(--accent-color);
+        }
+
+        /* --- Header & Navigation --- */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 100;
+            background: var(--bg-secondary-translucent, rgba(255, 255, 255, 0.8));
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+            transition: background-color 0.3s, border-color 0.3s;
+        }
+
+        body.dark-mode header {
+             --bg-secondary-translucent: rgba(18, 18, 28, 0.8);
+        }
+
+        header nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 5rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .logo:hover {
+            color: var(--accent-color);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-menu a {
+            color: var(--text-secondary);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-menu a:hover,
+        .nav-menu a.active {
+            color: var(--accent-color);
+        }
+
+        #theme-toggle {
+            font-size: 1.3rem;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+        #theme-toggle:hover {
+            color: var(--accent-color);
+        }
+
+        .hamburger {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-primary);
+        }
+
+        /* --- Hero Section --- */
+        #hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            padding: 0 2rem;
+        }
+
+        .hero-content {
+            z-index: 2;
+        }
+
+        .hero-content h1 {
+            background: -webkit-linear-gradient(45deg, var(--accent-color), var(--text-primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+        }
+
+        body.dark-mode .hero-content h1 {
+            background: -webkit-linear-gradient(45deg, var(--accent-color), #fff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        #typewriter-text {
+            color: var(--accent-color);
+            border-right: 3px solid var(--accent-color);
+            animation: blink 0.75s step-end infinite;
+            padding-right: 2px;
+        }
+
+        @keyframes blink {
+            from, to { border-color: transparent }
+            50% { border-color: var(--accent-color); }
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .hero-bg-shapes {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            background: 
+                radial-gradient(circle at 10% 20%, rgba(0, 191, 255, 0.1), transparent 30%),
+                radial-gradient(circle at 90% 80%, rgba(0, 191, 255, 0.1), transparent 30%);
+            animation: particles 20s infinite linear;
+        }
+
+        @keyframes particles {
+            0% { transform: translate(0, 0); }
+            50% { transform: translate(10px, 10px); }
+            100% { transform: translate(0, 0); }
+        }
+
+        /* --- About Section --- */
+        #about {
+            padding-bottom: 3rem;
+        }
+        .about-content {
+            display: flex;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-text {
+            flex: 2;
+        }
+
+        .about-stats {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .stat-card {
+            background: var(--bg-secondary);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--accent-color);
+            box-shadow: 0 4px 15px var(--shadow-color);
+            transition: background-color 0.3s, box-shadow 0.3s;
+        }
+
+        .stat-card h3 {
+            font-size: 2rem;
+            color: var(--accent-color);
+        }
+
+        /* --- Services Section --- */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .service-card {
+            background: var(--bg-secondary);
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid var(--border-color);
+            transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s, border-color 0.3s;
+            transform-style: preserve-3d;
+        }
+
+        .service-card i {
+            font-size: 3rem;
+            color: var(--accent-color);
+            margin-bottom: 1rem;
+            transition: transform 0.3s ease;
+        }
+
+        .service-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .service-card:hover {
+            transform: perspective(1000px) rotateX(5deg) rotateY(5deg) scale(1.05);
+            box-shadow: 0 10px 30px rgba(0, 191, 255, 0.2);
+        }
+
+        .service-card:hover i {
+            transform: scale(1.1) translateY(-5px);
+        }
+        
+        /* --- REVERTED: Our Process Section (Pyramid) --- */
+        #process {
+            background: linear-gradient(180deg, var(--bg-color) 0%, var(--bg-secondary) 50%, var(--bg-color) 100%);
+            margin-top: 4rem; /* Added distance */
+        }
+
+        .process-pyramid {
+            display: flex;
+            flex-direction: column;
+            align-items: center; /* Center the rows */
+            gap: 2rem;
+        }
+        
+        .pyramid-row {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap; /* Allow wrapping on small screens */
+        }
+        
+        .row-1 .process-step,
+        .row-3 .process-step {
+            width: 300px; /* Single items have a width */
+            max-width: 100%;
+        }
+        
+        .row-2 {
+            gap: 4rem; /* More space between the two middle items */
+        }
+        
+        .row-2 .process-step {
+            width: 300px; /* Two items have a width */
+            max-width: 100%;
+        }
+        
+        .process-step {
+            text-align: center;
+            padding: 1.5rem;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            box-shadow: 0 5px 15px var(--shadow-color);
+            transition: transform 0.3s, box-shadow 0.3s, background-color 0.3s, border-color 0.3s;
+        }
+        
+        .process-step:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px var(--shadow-color);
+        }
+        
+        .process-step i {
+            font-size: 2.5rem;
+            color: var(--accent-color);
+            margin-bottom: 1rem;
+        }
+        
+        .process-step h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .process-step p {
+            color: var(--text-secondary);
+        }
+        
+        /* Responsive for pyramid */
+        @media (max-width: 768px) {
+            .pyramid-row {
+                flex-direction: column;
+                gap: 2rem;
+                width: 100%;
+            }
+            
+            .row-2 {
+                gap: 2rem; /* Stack them normally on mobile */
+            }
+            
+            .row-1 .process-step,
+            .row-2 .process-step,
+            .row-3 .process-step {
+                width: 100%; /* Full width on mobile */
+            }
+        }
+        /* --- End Process Section --- */
+
+        
+        /* --- Projects Section (CAROUSEL) --- */
+        #projects {
+            max-width: 100%;
+            padding-left: 0;
+            padding-right: 0;
+        }
+
+        .project-carousel-container {
+            overflow-x: auto;
+            cursor: grab;
+            position: relative;
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .project-carousel-container::-webkit-scrollbar {
+            display: none;
+        }
+
+        .project-carousel-container.active {
+            cursor: grabbing;
+        }
+
+        .project-carousel {
+            display: flex;
+            gap: 1.5rem;
+            padding: 1rem 2rem; 
+            scroll-snap-type: x mandatory;
+            padding-bottom: 2rem;
+        }
+
+        #projects .container {
+             max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            padding-bottom: 3rem;
+        }
+
+        .project-card {
+            flex: 0 0 320px; 
+            height: 450px;
+            border-radius: 10px;
+            overflow: hidden;
+            background-size: cover;
+            background-position: center;
+            box-shadow: 0 10px 30px var(--shadow-color);
+            border: 1px solid var(--border-color);
+            position: relative;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s;
+            scroll-snap-align: start;
+        }
+
+        .project-card:hover {
+            transform: scale(1.03);
+            box-shadow: 0 10px 30px rgba(0, 191, 255, 0.2);
+        }
+
+        .card-content {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 1.5rem;
+            background: linear-gradient(to top, var(--bg-secondary) 20%, transparent 100%);
+            transition: transform 0.4s ease, background-color 0.3s;
+            transform: translateY(100px);
+        }
+        
+        body.dark-mode .card-content {
+            background: linear-gradient(to top, var(--bg-secondary) 20%, rgba(18, 18, 28, 0.7) 70%, transparent);
+        }
+
+        .project-card:hover .card-content {
+            transform: translateY(0);
+        }
+
+        .card-content h3 {
+            font-size: 1.4rem;
+            color: var(--text-primary);
+        }
+        .card-content .category {
+            font-size: 0.9rem;
+            color: var(--accent-color);
+            font-weight: 600;
+        }
+        .card-content .description {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin: 0.5rem 0 1rem;
+        }
+
+        .card-content .learn-more {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--accent-color);
+            cursor: pointer;
+            margin-top: 1rem;
+            display: inline-block;
+        }
+        .card-content .learn-more:hover {
+            text-decoration: underline;
+        }
+        
+        /* --- Testimonials Section --- */
+        #testimonials {
+            position: relative;
+            padding: 6rem 0;
+        }
+        
+        .testimonial-slider-container {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+            background: var(--bg-secondary);
+            border-radius: 10px;
+            box-shadow: 0 10px 30px var(--shadow-color);
+            border: 1px solid var(--border-color);
+            transition: background-color 0.3s, border-color 0.3s, box-shadow 0.3s;
+        }
+        
+        .testimonial-slider {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+        
+        .testimonial-slide {
+            flex: 0 0 100%;
+            padding: 4rem 3rem;
+            text-align: center;
+        }
+        
+        .testimonial-slide i {
+            font-size: 2rem;
+            color: var(--accent-color);
+            margin-bottom: 1.5rem;
+        }
+        
+        .testimonial-slide p.quote {
+            font-size: 1.2rem;
+            font-style: italic;
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+        }
+        
+        .testimonial-slide p.author {
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: var(--text-primary);
+        }
+        
+        .slider-controls {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 1rem;
+        }
+        
+        .slider-btn {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+        }
+        
+        .slider-btn:hover {
+            background: var(--accent-color);
+            color: #fff;
+            border-color: var(--accent-color);
+        }
+
+        /* --- Tech Stack Section --- */
+        #tech-stack {
+            margin-bottom: 4rem;
+            background: linear-gradient(180deg, var(--bg-color) 0%, var(--bg-secondary) 50%, var(--bg-color) 100%);
+        }
+        
+        .tech-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .tech-grid i {
+            font-size: 4rem;
+            color: var(--text-secondary);
+            transition: color 0.3s, transform 0.3s;
+        }
+
+        .tech-grid i:hover {
+            color: var(--accent-color);
+            transform: scale(1.2);
+        }
+
+        /* --- Contact Section --- */
+       /* --- Contact Section --- */
+/* NEW: Added padding-bottom for spacing before footer */
+#contact {
+    padding-bottom: 8rem; /* Increased from the default 6rem */
+}
+
+.contact-content {
+    display: flex;
+    gap: 3rem;
+}
+
+        .contact-form {
+            flex: 2;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        
+        /* --- Floating Label Styles --- */
+        .form-group {
+            position: relative;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            color: var(--text-primary);
+            font-family: var(--font-family);
+            font-size: 1rem;
+            transition: background-color 0.3s, border-color 0.3s, color 0.3s;
+        }
+        
+        input:-webkit-autofill,
+        input:-webkit-autofill:hover, 
+        input:-webkit-autofill:focus, 
+        input:-webkit-autofill:active  {
+            -webkit-box-shadow: 0 0 0 30px var(--bg-secondary) inset !important;
+            -webkit-text-fill-color: var(--text-primary) !important;
+        }
+        
+        .form-group label {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            color: var(--text-secondary);
+            pointer-events: none;
+            transition: all 0.3s ease;
+            background: var(--bg-secondary);
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent-color);
+        }
+        
+        .form-group input:focus + label,
+        .form-group input:not(:placeholder-shown) + label,
+        .form-group textarea:focus + label,
+        .form-group textarea:not(:placeholder-shown) + label,
+        .form-group select:focus + label,
+        .form-group select:valid + label {
+            transform: translateY(-1.75rem) scale(0.8);
+            color: var(--accent-color);
+            padding: 0 0.5rem;
+            font-size: 0.9rem;
+        }
+        
+        body.dark-mode .form-group select:valid + label {
+            background: var(--bg-secondary);
+        }
+
+        .contact-info {
+            flex: 1;
+        }
+
+        .contact-info p {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-info i {
+            color: var(--accent-color);
+            margin-right: 1rem;
+        }
+
+        @keyframes jiggle {
+            0%, 100% { transform: rotate(-3deg); }
+            50% { transform: rotate(3deg); }
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .social-links a {
+            display: inline-block;
+            transition: transform 0.3s ease;
+        }
+        
+        .social-links a:hover {
+             transform: translateY(-3px);
+        }
+
+        .social-links a i {
+            font-size: 1.8rem;
+            color: var(--text-secondary);
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover i {
+            color: var(--accent-color);
+            animation: jiggle 0.4s ease-in-out;
+        }
+
+        /* --- Footer --- */
+        footer {
+            padding: 3rem 0;
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border-color);
+            transition: background-color 0.3s, border-color 0.3s;
+        }
+
+        footer .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        footer p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .footer-links a {
+            color: var(--text-secondary);
+            margin-left: 1rem;
+            font-size: 0.9rem;
+        }
+        .footer-links a:hover {
+            color: var(--accent-color);
+        }
+
+        /* --- Case Study Modal --- */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1000;
+            background: var(--modal-bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+
+        .modal-overlay.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            background: var(--bg-secondary);
+            padding: 2rem;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 700px;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+        }
+
+        .modal-overlay.visible .modal-content {
+            transform: scale(1);
+        }
+
+        #modal-close-btn {
+            position: absolute;
+            top: 1rem;
+            right: 1.5rem;
+            font-size: 2rem;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+        #modal-close-btn:hover {
+            color: var(--text-primary);
+        }
+
+        .modal-content h2 {
+            text-align: left;
+            margin-bottom: 1rem;
+            color: var(--accent-color);
+        }
+        .modal-content img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+        }
+        .modal-content h4 {
+            font-size: 1.2rem;
+            margin-top: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        .modal-content p {
+            color: var(--text-secondary);
+        }
+
+        /* --- Back to Top Button --- */
+        .back-to-top-btn {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 50px;
+            height: 50px;
+            background: var(--accent-color);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            z-index: 50;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px);
+            transition: opacity 0.3s, visibility 0.3s, transform 0.3s;
+        }
+        .back-to-top-btn.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        .back-to-top-btn:hover {
+            background: var(--accent-hover);
+        }
+        
+        .back-to-top-btn i {
+            transition: transform 0.3s ease;
+        }
+
+        .back-to-top-btn:hover i {
+            transform: translateY(-3px);
+        }
+
+        /* --- Scroll Animations --- */
+        .section-fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        .section-fade-in.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- Responsive Design --- */
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2.8rem; }
+            h2 { font-size: 2rem; }
+
+            /* Mobile Navigation */
+            .hamburger {
+                display: block;
+                z-index: 10;
+            }
+
+            .nav-links {
+                display: none;
+            }
+            
+            .nav-menu {
+                position: fixed;
+                top: 0;
+                left: -100%;
+                width: 100%;
+                height: 100vh;
+                background: var(--bg-color);
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                padding-top: 3rem;
+                gap: 2.5rem;
+                transition: left 0.3s ease-in-out;
+            }
+
+            .nav-menu.active {
+                left: 0;
+            }
+            
+            .nav-menu a {
+                font-size: 1.2rem;
+            }
+            
+            header nav {
+                position: relative;
+            }
+            #theme-toggle {
+                position: absolute;
+                right: 4.5rem;
+                top: 50%;
+                transform: translateY(-50%);
+            }
+            
+            /* Section Adjustments */
+            .about-content {
+                flex-direction: column;
+            }
+            
+            .project-carousel {
+                padding: 1rem 2rem;
+            }
+
+            .project-card {
+                flex: 0 0 280px; 
+                height: 420px;
+            }
+
+            .contact-content {
+                flex-direction: column;
+            }
+
+            footer .container {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+
+            .footer-links {
+                margin-top: 0.5rem;
+            }
+
+            /* Hide custom cursor on mobile */
+            .cursor-dot,
+            .cursor-outline {
+                display: none;
+            }
+
+            body {
+                cursor: auto;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 { font-size: 2.2rem; }
+            
+            .cta-buttons {
+                flex-direction: column;
+            }
+
+            .project-card {
+                flex: 0 0 250px;
+                height: 400px;
+            }
+            
+            .card-content {
+                transform: translateY(60px);
+            }
+            
+            .testimonial-slide {
+                padding: 3rem 1.5rem;
+            }
+            
+            .slider-controls {
+                padding: 0 0.5rem;
+            }
+             
+            /* Process Pyramid stacks normally on mobile already */
+        }
+        
+        /* --- Custom Cursor Follower --- */
+        .cursor-dot {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 8px;
+            height: 8px;
+            background-color: var(--accent-color);
+            border-radius: 50%;
+            z-index: 9999;
+            pointer-events: none;
+            transform: translate(-50%, -50%);
+            transition: opacity 0.3s, transform 0.3s;
+        }
+
+        .cursor-outline {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 40px;
+            height: 40px;
+            border: 2px solid var(--accent-color);
+            border-radius: 50%;
+            z-index: 9998;
+            pointer-events: none;
+            transform: translate(-50%, -50%);
+            transition: all 0.1s ease-out;
+        }
+
+        .cursor-hovered .cursor-dot {
+            opacity: 0;
+        }
+        
+        .cursor-hovered .cursor-outline {
+            transform: translate(-50%, -50%) scale(1.5);
+            background-color: rgba(0, 191, 255, 0.2);
+        }
+        /* --- End Custom Cursor --- */
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav class="container">
+            <a href="#" class="logo">Gemini.</a>
+
+            <div class="nav-links">
+                <ul class="nav-menu">
+                    <li><a href="#hero">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#process">Process</a></li>
+                    <li><a href="#projects">Work</a></li>
+                    <li><a href="#testimonials">Clients</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+                <i class="fas fa-sun" id="theme-toggle"></i>
+            </div>
+            
+            <div class="hamburger">
+                <i class="fas fa-bars"></i>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+
+        <section id="hero">
+            <div class="hero-content">
+                <h1>Transforming <span id="typewriter-text">Ideas</span><br>Into Digital Reality.</h1>
+                <p>We build sleek, modern, and scalable software solutions.</p>
+                <div class="cta-buttons">
+                    <a href="#projects" class="btn btn-primary">View Our Work</a>
+                    <a href="#contact" class="btn btn-secondary">Get In Touch</a>
+                </div>
+            </div>
+            <div class="hero-bg-shapes"></div>
+        </section>
+
+        <section id="about" class="container section-fade-in">
+            <h2>About Us</h2>
+            <p class="section-subtitle">Our mission, vision, and values.</p>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>We are a passionate team of developers, designers, and strategists dedicated to helping startups and established businesses thrive. We believe in clean code, user-centric design, and building products that last.</p>
+                </div>
+                <div class="about-stats">
+                    <div class="stat-card">
+                        <h3 data-target="50">0+</h3>
+                        <p>Projects Completed</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 data-target="30">0+</h3>
+                        <p>Happy Clients</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 data-target="99">0%</h3>
+                        <p>Satisfaction Rate</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="services" class="container section-fade-in">
+            <h2>Our Services</h2>
+            <p class="section-subtitle">What we do best.</p>
+            <div class="services-grid">
+                <div class="service-card">
+                    <i class="fas fa-laptop-code"></i>
+                    <h3>Web Applications</h3>
+                    <p>Building complex, high-performance web apps with modern frameworks.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-mobile-alt"></i>
+                    <h3>Mobile Apps</h3>
+                    <p>Cross-platform mobile applications for both iOS and Android.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-palette"></i>
+                    <h3>UI/UX Design</h3>
+                    <p>Intuitive and beautiful user interfaces that delight your users.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-server"></i>
+                    <h3>Maintenance & Support</h3>
+                    <p>Keeping your applications secure, updated, and running smoothly.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <h3>Cloud & DevOps</h3>
+                    <p>Automating infrastructure and scaling your applications seamlessly on AWS, GCP, or Azure.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-brain"></i>
+                    <h3>AI Integration</h3>
+                    <p>Leveraging machine learning models and AI to build smarter, more predictive products.</p>
+                </div>
+            </div>
+        </section>
+        
+        <section id="process" class="container section-fade-in">
+            <h2>Our Process</h2>
+            <p class="section-subtitle">A clear path to a successful product.</p>
+            <div class="process-pyramid">
+                <div class="pyramid-row row-1">
+                    <div class="process-step">
+                        <i class="fas fa-search"></i>
+                        <h3>1. Discover</h3>
+                        <p>We start by understanding your vision, goals, and target audience.</p>
+                    </div>
+                </div>
+                <div class="pyramid-row row-2">
+                    <div class="process-step">
+                        <i class="fas fa-drafting-compass"></i>
+                        <h3>2. Design</h3>
+                        <p>We create wireframes, mockups, and interactive prototypes.</p>
+                    </div>
+                    <div class="process-step">
+                        <i class="fas fa-code"></i>
+                        <h3>3. Develop</h3>
+                        <p>Our team writes clean, efficient, and scalable code.</p>
+                    </div>
+                </div>
+                <div class="pyramid-row row-3">
+                    <div class="process-step">
+                        <i class="fas fa-rocket"></i>
+                        <h3>4. Deploy</h3>
+                        <p>We launch your project and provide support for a smooth takeoff.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="projects" class="section-fade-in">
+            <div class="container">
+                <h2>Our Work</h2>
+                <p class="section-subtitle">A selection of our latest projects.</p>
+            </div>
+            
+            <div class="project-carousel-container">
+                <div class="project-carousel">
+                    <div class="project-card" style="background-image: url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080');">
+                        <div class="card-content">
+                            <h3>Project A: Healthcare Dashboard</h3>
+                            <p class="category">Web Application</p>
+                            <p class="description">A complete analytics platform for healthcare providers.</p>
+                            <a class="learn-more" data-id="project1">Learn More</a>
+                        </div>
+                    </div>
+                    <div class="project-card" style="background-image: url('https://images.unsplash.com/photo-1558655146-d09347e92766?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080');">
+                        <div class="card-content">
+                            <h3>Project B: FinTech Mobile App</h3>
+                            <p class="category">Mobile App</p>
+                            <p class="description">A secure mobile banking app for a new-age startup.</p>
+                            <a class="learn-more" data-id="project2">Learn More</a>
+                        </div>
+                    </div>
+                    <div class="project-card" style="background-image: url('https://images.unsplash.com/photo-1516321318423-f06f85e504b3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080');">
+                        <div class="card-content">
+                            <h3>Project C: Startup Website</h3>
+                            <p class="category">Responsive Website</p>
+                            <p class="description">A sleek marketing website for a B2B SaaS company.</p>
+                            <a class="learn-more" data-id="project3">Learn More</a>
+                        </div>
+                    </div>
+                    <div class="project-card" style="background-image: url('https://images.unsplash.com/photo-1517694712202-14dd9538aa97?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080');">
+                        <div class="card-content">
+                            <h3>Project D: E-Commerce Platform</h3>
+                            <p class="category">Web Application</p>
+                            <p class="description">A scalable e-commerce solution with custom CMS.</p>
+                            <a class="learn-more" data-id="project4">Learn More</a>
+                        </div>
+                    </div>
+                    <div class="project-card" style="background-image: url('https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080');">
+                        <div class="card-content">
+                            <h3>Project E: Travel Planner</h3>
+                            <p class="category">Mobile App</p>
+                            <p class="description">An AI-powered itinerary planner for travelers.</p>
+                            <a class="learn-more" data-id="project5">Learn More</a>
+                        </div>
+                    </div>
+                    <div class="project-card" style="background-image: url('https://images.unsplash.com/photo-1542744173-8e7e53415bb0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080');">
+                        <div class="card-content">
+                            <h3>Project F: DevOps Pipeline</h3>
+                            <p class="category">Cloud & DevOps</p>
+                            <p class="description">CI/CD pipeline implementation for a growing tech firm.</p>
+                            <a class="learn-more" data-id="project6">Learn More</a>
+                        </div>
+                    </div>
+                    <div class="project-card" style="background-image: url('https://images.unsplash.com/photo-1620712943543-26fc8e34910c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080');">
+                        <div class="card-content">
+                            <h3>Project G: AI Chatbot</h3>
+                            <p class="category">AI Integration</p>
+                            <p class="description">An NLP-based customer service chatbot for an e-commerce store.</p>
+                            <a class="learn-more" data-id="project7">Learn More</a>
+                        </div>
+                    </div>
+                    <div class="project-card" style="background-image: url('https://images.unsplash.com/photo-1526628953301-3e589a6a8b74?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080');">
+                        <div class="card-content">
+                            <h3>Project H: Data Visualization</h3>
+                            <p class="category">Web Application</p>
+                            <p class="description">A tool for financial analysts to visualize market data.</p>
+                            <a class="learn-more" data-id="project8">Learn More</a>
+                        </div>
+                    </div>
+                    <div class="project-card" style="background-image: url('https://images.unsplash.com/photo-1556742111-a3297a0f5418?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080');">
+                        <div class="card-content">
+                            <h3>Project I: POS System</h3>
+                            <p class="category">SaaS Product</p>
+                            <p class="description">A cloud-based Point-of-Sale system for small restaurants.</p>
+                            <a class="learn-more" data-id="project9">Learn More</a>
+                        </div>
+                    </div>
+                    <div class="project-card" style="background-image: url('https://images.unsplash.com/photo-1557804506-669a67965ba0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080');">
+                        <div class="card-content">
+                            <h3>Project J: Marketing Site</h3>
+                            <p class="category">Responsive Website</p>
+                            <p class="description">A high-conversion landing page for a new product launch.</p>
+                            <a class="learn-more" data-id="project10">Learn More</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="testimonials" class="section-fade-in">
+            <div class="container">
+                <h2>What Our Clients Say</h2>
+                <p class="section-subtitle">Real feedback from real partners.</p>
+            </div>
+            <div class="testimonial-slider-container">
+                <div class="testimonial-slider">
+                    <div class="testimonial-slide">
+                        <i class="fas fa-quote-left"></i>
+                        <p class="quote">"Gemini Solutions transformed our entire workflow. Their attention to detail and commitment to quality is unmatched. We saw a 200% increase in efficiency."</p>
+                        <p class="author">Jane Doe, CEO of FinTech Co.</p>
+                    </div>
+                    <div class="testimonial-slide">
+                        <i class="fas fa-quote-left"></i>
+                        <p class="quote">"The mobile app they built for us is fast, beautiful, and our users love it. The team was responsive, professional, and delivered on time."</p>
+                        <p class="author">John Smith, Founder of Startup Inc.</p>
+                    </div>
+                    <div class="testimonial-slide">
+                        <i class="fas fa-quote-left"></i>
+                        <p class="quote">"Working with them was a breeze. They understood our complex requirements for the healthcare dashboard and built a tool that truly empowers our doctors."</p>
+                        <p class="author">Dr. Emily White, Health-Metrics</p>
+                    </div>
+                </div>
+                <div class="slider-controls">
+                    <button class="slider-btn" id="prev-slide"><i class="fas fa-chevron-left"></i></button>
+                    <button class="slider-btn" id="next-slide"><i class="fas fa-chevron-right"></i></button>
+                </div>
+            </div>
+        </section>
+        <section id="tech-stack" class="section-fade-in">
+            <div class="container">
+                <h2>Our Tech Stack</h2>
+                <p class="section-subtitle">Technologies we love to work with.</p>
+                <div class="tech-grid">
+                    <i class="fab fa-react" title="React"></i>
+                    <i class="fab fa-vuejs" title="Vue.js"></i>
+                    <i class="fab fa-node-js" title="Node.js"></i>
+                    <i class="fab fa-python" title="Python"></i>
+                    <i class="fab fa-docker" title="Docker"></i>
+                    <i class="fab fa-aws" title="AWS"></i>
+                    <i class="fab fa-figma" title="Figma"></i>
+                    <i class="fas fa-database" title="SQL/NoSQL"></i>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="container section-fade-in">
+            <h2>Get In Touch</h2>
+            <p class="section-subtitle">Let's build something amazing together.</p>
+            <div class="contact-content">
+                <form class="contact-form">
+                    <div class="form-group">
+                        <input type="text" id="name" name="name" placeholder=" " required>
+                        <label for="name">Your Name</label>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" id="email" name="email" placeholder=" " required>
+                        <label for="email">Your Email</label>
+                    </div>
+                    <div class="form-group">
+                        <input type="tel" id="phone" name="phone" placeholder=" ">
+                        <label for="phone">Your Phone (Optional)</label>
+                    </div>
+                    <div class="form-group">
+                        <select id="service" name="service" required>
+                            <option value="" disabled selected hidden> </option>
+                            <option value="web-app">Web Application</option>
+                            <option value="mobile-app">Mobile App</option>
+                            <option value="ui-ux">UI/UX Design</option>
+                            <option value="cloud-devops">Cloud & DevOps</option>
+                            <option value="ai-integration">AI Integration</option>
+                            <option value="other">Other</option>
+                        </select>
+                        <label for="service">Service Type</label>
+                    </div>
+                    <div class="form-group">
+                        <textarea id="message" name="message" rows="5" placeholder=" " required></textarea>
+                        <label for="message">Your Message</label>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Send Message</button>
+                </form>
+                <div class="contact-info">
+                    <p><i class="fas fa-envelope"></i> hello@gemini.dev</p>
+                    <p><i class="fas fa-phone"></i> +1 234 567 890</p>
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Tech Street, Silicon Valley, CA</p>
+                    <div class="social-links">
+                        <a href="#" title="GitHub"><i class="fab fa-github"></i></a>
+                        <a href="#" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" title="Twitter"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="container">
+            <a href="#" class="logo">Gemini.</a>
+            <p>&copy; 2025 Gemini Software Solutions. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+
+    <div class="modal-overlay" id="project-modal">
+        <div class="modal-content">
+            <span id="modal-close-btn">&times;</span>
+            <img id="modal-image" src="" alt="Project Image">
+            <h2 id="modal-title"></h2>
+            <p id="modal-description"></p>
+            
+            <h4>The Challenge</h4>
+            <p id="modal-challenge"></p>
+            
+            <h4>Our Solution</h4>
+            <p id-"modal-solution"></p>
+        </div>
+    </div>
+
+    <a href="#hero" class="back-to-top-btn">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+    
+    <div class="cursor-dot"></div>
+    <div class="cursor-outline"></div>
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // --- Custom Cursor Follower ---
+            const cursorDot = document.querySelector('.cursor-dot');
+            const cursorOutline = document.querySelector('.cursor-outline');
+            
+            window.addEventListener('mousemove', (e) => {
+                const posX = e.clientX;
+                const posY = e.clientY;
+
+                cursorDot.style.left = `${posX}px`;
+                cursorDot.style.top = `${posY}px`;
+
+                cursorOutline.style.left = `${posX}px`;
+                cursorOutline.style.top = `${posY}px`;
+            });
+
+            // UPDATED: Added .process-step back
+            const hoverElements = document.querySelectorAll(
+                'a, button, .btn, .service-card, .project-card, .learn-more, .social-links a, #theme-toggle, .tech-grid i, .logo, .nav-menu a, .footer-links a, .process-step, .slider-btn, .form-group input, .form-group select, .form-group textarea'
+            );
+
+            hoverElements.forEach((el) => {
+                el.addEventListener('mouseenter', () => {
+                    cursorDot.classList.add('cursor-hovered');
+                    cursorOutline.classList.add('cursor-hovered');
+                });
+                el.addEventListener('mouseleave', () => {
+                    cursorDot.classList.remove('cursor-hovered');
+                    cursorOutline.classList.remove('cursor-hovered');
+                });
+            });
+
+
+            // --- Mobile Navigation ---
+            const hamburger = document.querySelector('.hamburger');
+            const navMenu = document.querySelector('.nav-menu');
+            const navLinks = document.querySelectorAll('.nav-menu a');
+
+            hamburger.addEventListener('click', () => {
+                hamburger.classList.toggle('active');
+                navMenu.classList.toggle('active');
+            });
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    hamburger.classList.remove('active');
+                    navMenu.classList.remove('active');
+                });
+            });
+
+            // --- Fade-in on Scroll Animation ---
+            const sectionsToFade = document.querySelectorAll('.section-fade-in');
+            const statCards = document.querySelectorAll('.stat-card h3');
+            
+            const observerOptions = {
+                root: null, 
+                rootMargin: '0px',
+                threshold: 0.1
+            };
+
+            const observerCallback = (entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        
+                        // --- Trigger Count-Up Stats ---
+                        if (entry.target.id === 'about') {
+                            statCards.forEach(card => {
+                                if (card.textContent.startsWith('0')) {
+                                    animateCountUp(card);
+                                }
+                            });
+                        }
+                        
+                        if (entry.target.id !== 'about') {
+                            observer.unobserve(entry.target);
+                        }
+                    }
+                });
+            };
+
+            const scrollObserver = new IntersectionObserver(observerCallback, observerOptions);
+            sectionsToFade.forEach(section => {
+                scrollObserver.observe(section);
+            });
+
+            // --- Draggable Project Carousel ---
+            const carousel = document.querySelector('.project-carousel-container');
+            if (carousel) {
+                let isDown = false;
+                let startX;
+                let scrollLeft;
+
+                carousel.addEventListener('mousedown', (e) => {
+                    isDown = true;
+                    carousel.classList.add('active');
+                    startX = e.pageX - carousel.offsetLeft;
+                    scrollLeft = carousel.scrollLeft;
+                });
+
+                carousel.addEventListener('mouseleave', () => {
+                    isDown = false;
+                    carousel.classList.remove('active');
+                });
+
+                carousel.addEventListener('mouseup', () => {
+                    isDown = false;
+                    carousel.classList.remove('active');
+                });
+
+                carousel.addEventListener('mousemove', (e) => {
+                    if (!isDown) return;
+                    e.preventDefault();
+                    const x = e.pageX - carousel.offsetLeft;
+                    const walk = (x - startX) * 2.5; 
+                    carousel.scrollLeft = scrollLeft - walk;
+                });
+            }
+
+            // --- Count-Up Stats Function ---
+            function animateCountUp(el) {
+                const target = parseInt(el.dataset.target, 10);
+                const duration = 2000;
+                let start = null;
+                const suffix = el.textContent.replace('0', '');
+
+                function step(timestamp) {
+                    if (!start) start = timestamp;
+                    const progress = timestamp - start;
+                    const percentage = Math.min(progress / duration, 1);
+                    const currentCount = Math.floor(target * percentage);
+                    
+                    el.textContent = currentCount + suffix;
+
+                    if (percentage < 1) {
+                        window.requestAnimationFrame(step);
+                    }
+                }
+                window.requestAnimationFrame(step);
+            }
+
+            // --- Light/Dark Mode Toggle ---
+            const themeToggle = document.getElementById('theme-toggle');
+            const currentTheme = localStorage.getItem('theme');
+            
+            if (currentTheme === 'dark') {
+                document.body.classList.add('dark-mode');
+                themeToggle.classList.remove('fa-sun');
+                themeToggle.classList.add('fa-moon');
+            }
+
+            themeToggle.addEventListener('click', () => {
+                document.body.classList.toggle('dark-mode');
+                
+                let theme = 'light';
+                if (document.body.classList.contains('dark-mode')) {
+                    themeToggle.classList.remove('fa-sun');
+                    themeToggle.classList.add('fa-moon');
+                    theme = 'dark';
+                } else {
+                    themeToggle.classList.remove('fa-moon');
+                    themeToggle.classList.add('fa-sun');
+                }
+                localStorage.setItem('theme', theme);
+            });
+
+            // --- Typewriter Effect ---
+            const typewriterSpan = document.getElementById('typewriter-text');
+            if (typewriterSpan) {
+                const words = ["Ideas", "Products", "Experiences", "Solutions"];
+                let wordIndex = 0;
+                let charIndex = 0;
+                let isDeleting = false;
+
+                function type() {
+                    const currentWord = words[wordIndex];
+                    
+                    if (isDeleting) {
+                        typewriterSpan.textContent = currentWord.substring(0, charIndex - 1);
+                        charIndex--;
+                    } else {
+                        typewriterSpan.textContent = currentWord.substring(0, charIndex + 1);
+                        charIndex++;
+                    }
+
+                    let typeSpeed = 150;
+                    if (isDeleting) {
+                        typeSpeed /= 2;
+                    }
+
+                    if (!isDeleting && charIndex === currentWord.length) {
+                        typeSpeed = 2000;
+                        isDeleting = true;
+                    } else if (isDeleting && charIndex === 0) {
+                        isDeleting = false;
+                        wordIndex = (wordIndex + 1) % words.length;
+                        typeSpeed = 500;
+                    }
+
+                    setTimeout(type, typeSpeed);
+                }
+                type();
+            }
+
+            // --- Back to Top Button ---
+            const backToTopBtn = document.querySelector('.back-to-top-btn');
+            
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 400) {
+                    backToTopBtn.classList.add('visible');
+                } else {
+                    backToTopBtn.classList.remove('visible');
+                }
+            });
+
+            // --- Project Case Study Modals ---
+            const modal = document.getElementById('project-modal');
+            const modalCloseBtn = document.getElementById('modal-close-btn');
+            const learnMoreLinks = document.querySelectorAll('.learn-more');
+            
+            const projectData = {
+                project1: {
+                    title: "Project A: Healthcare Dashboard",
+                    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080",
+                    description: "A complete analytics platform for healthcare providers, designed to visualize complex patient data and streamline reporting.",
+                    challenge: "The client needed a way to consolidate data from multiple EMR systems into one unified, easy-to-understand dashboard for hospital administrators.",
+                    solution: "We built a secure, HIPAA-compliant web application using React and D3.js. The solution featured a custom data-processing pipeline that aggregated and anonymized data in real-time."
+                },
+                project2: {
+                    title: "Project B: FinTech Mobile App",
+                    image: "https://images.unsplash.com/photo-1558655146-d09347e92766?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080",
+                    description: "A secure mobile banking app for a new-age startup, focusing on user-friendly design and instant transactions.",
+                    challenge: "The primary challenge was to build a highly secure app that could pass stringent financial audits while still feeling modern and fast for a young user base.",
+                    solution: "Using Flutter for cross-platform development, we integrated with the Stripe API for payments and used Firebase for secure authentication and real-time database updates."
+                },
+                project3: {
+                    title: "Project C: Startup Website",
+                    image: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080",
+                    description: "A sleek marketing website for a B2B SaaS company.",
+                    challenge: "The client needed to clearly explain a complex software product to non-technical decision-makers and increase demo signups.",
+                    solution: "We designed a user-centric website with clear value propositions and interactive diagrams (using GSAP) to explain the product. The site was built on a static site generator for speed and deployed on Netlify."
+                },
+                project4: {
+                    title: "Project D: E-Commerce Platform",
+                    image: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080",
+                    description: "A scalable e-commerce solution with custom CMS.",
+                    challenge: "The client was outgrowing their Shopify store and needed a custom solution to handle thousands of SKUs and complex international shipping rules.",
+                    solution: "We built a custom backend with Django (Python) and a lightning-fast React frontend. The entire infrastructure was deployed on AWS using Docker, allowing it to scale automatically."
+                },
+                project5: {
+                    title: "Project E: Travel Planner",
+                    image: "httpsD://images.unsplash.com/photo-1507238691740-187a5b1d37b8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080",
+                    description: "An AI-powered itinerary planner for travelers.",
+                    challenge: "To create a 'smart' travel planner that could generate personalized itineraries based on user preferences, budget, and time constraints.",
+                    solution: "We used React Native for the mobile app and built a Python backend that connected to the Google Maps API and a fine-tuned GPT model to generate recommendations and travel routes."
+                },
+                project6: {
+                    title: "Project F: DevOps Pipeline",
+                    image: "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080",
+                    description: "CI/CD pipeline implementation for a growing tech firm.",
+                    challenge: "The client's development team was spending days on manual deployments, which was slow and error-prone.",
+                    solution: "We built a complete CI/CD pipeline using GitHub Actions, Docker, and Kubernetes. This automated testing and deployment, reducing deployment time from 2 days to 15 minutes."
+                },
+                project7: {
+                    title: "Project G: AI Chatbot",
+                    image: "https://images.unsplash.com/photo-1620712943543-26fc8e34910c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080",
+                    description: "An NLP-based customer service chatbot for an e-commerce store.",
+                    challenge: "The customer support team was overwhelmed with repetitive questions about order status, returns, and product details.",
+                    solution: "We trained and deployed a natural language processing (NLP) model that could understand and answer over 90% of common customer queries instantly, 24/7."
+                },
+                project8: {
+                    title: "Project H: Data Visualization",
+                    image: "https://images.unsplash.com/photo-1526628953301-3e589a6a8b74?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080",
+                    description: "A tool for financial analysts to visualize market data.",
+                    challenge: "Analysts were working with massive, unmanageable Excel spreadsheets and couldn't spot trends effectively.",
+                    solution: "We built a high-performance web app using React and D3.js that could render millions of data points into interactive, real-time charts and heatmaps."
+                },
+                project9: {
+                    title: "Project I: POS System",
+                    image: "httpsD://images.unsplash.com/photo-1556742111-a3297a0f5418?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080",
+                    description: "A cloud-based Point-of-Sale system for small restaurants.",
+                    challenge: "Existing POS systems were too expensive and complex for small cafe owners.",
+                    solution: "We developed a lightweight, affordable, and intuitive POS system as a SaaS product. It runs on any tablet and syncs all sales data to the cloud in real-time."
+                },
+                project10: {
+                    title: "Project J: Marketing Site",
+                    image: "https://images.unsplash.com/photo-1557804506-669a67965ba0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080",
+                    description: "A high-conversion landing page for a new product launch.",
+                    challenge: "The client was launching a new app and needed to maximize signups from their ad campaign.",
+                    solution: "We designed and A/B tested multiple landing page variants, focusing on a single, clear call-to-action. The final design, built with Webflow, achieved a 22% conversion rate."
+                }
+            };
+
+            learnMoreLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    const projectId = e.target.dataset.id;
+                    const data = projectData[projectId];
+                    
+                    if (data) {
+                        document.getElementById('modal-image').src = data.image;
+                        document.getElementById('modal-title').textContent = data.title;
+                        document.getElementById('modal-description').textContent = data.description;
+                        document.getElementById('modal-challenge').textContent = data.challenge;
+                        document.getElementById('modal-solution').textContent = data.solution;
+                        
+                        modal.classList.add('visible');
+                    }
+                });
+            });
+
+            function closeModal() {
+                modal.classList.remove('visible');
+            }
+            
+            modalCloseBtn.addEventListener('click', closeModal);
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    closeModal();
+                }
+            });
+            
+            // --- Testimonial Slider ---
+            const slider = document.querySelector('.testimonial-slider');
+            if (slider) {
+                const slides = document.querySelectorAll('.testimonial-slide');
+                const prevBtn = document.getElementById('prev-slide');
+                const nextBtn = document.getElementById('next-slide');
+                let currentIndex = 0;
+                const totalSlides = slides.length;
+
+                function goToSlide(index) {
+                    if (index < 0) {
+                        index = totalSlides - 1;
+                    } else if (index >= totalSlides) {
+                        index = 0;
+                    }
+                    slider.style.transform = `translateX(-${index * 100}%)`;
+                    currentIndex = index;
+                }
+
+                prevBtn.addEventListener('click', () => {
+                    goToSlide(currentIndex - 1);
+                });
+
+                nextBtn.addEventListener('click', () => {
+                    goToSlide(currentIndex + 1);
+                });
+            }
+            
+            // --- REMOVED Process Tabs JS ---
+
+        });
+    </script>
+</body>
+</html>
